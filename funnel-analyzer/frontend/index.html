@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Funnel Bottleneck Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Funnel Bottleneck Analyzer</h1>
+            <p>Identifica y repara cuellos de botella en Marketing, Sistema y Ventas</p>
+        </header>
+
+        <div class="config-card">
+            <div class="config-grid">
+                <input type="text" id="metaAccount" placeholder="Meta Account ID" value="act_630814755528379">
+                <input type="text" id="ghlLocation" placeholder="GHL Location ID" value="QBFPsAgVnWxmrTbDotdj">
+                <select id="dateRange">
+                    <option value="last_7_days">7 días</option>
+                    <option value="last_30_days" selected>30 días</option>
+                    <option value="last_90_days">90 días</option>
+                </select>
+                <button id="analyzeBtn" onclick="startAnalysis()">Analizar Funnel</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Analizando funnel completo...</p>
+        </div>
+
+        <div id="results" class="results" style="display:none;">
+            <!-- Health Score -->
+            <div class="health-card">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-inner">
+                        <div class="score-value" id="scoreValue">--</div>
+                        <div class="score-grade" id="scoreGrade">--</div>
+                    </div>
+                </div>
+                <h2 id="healthStatus">Estado del Funnel</h2>
+                <p id="healthDescription">Cargando...</p>
+            </div>
+
+            <!-- Three Pillars -->
+            <div class="pillars">
+                <div class="pillar marketing">
+                    <div class="pillar-icon"></div>
+                    <h3>MARKETING</h3>
+                    <div class="metric" id="marketingScore">--</div>
+                    <p class="pillar-detail" id="marketingDetail">Clics: -- | CTR: --%</p>
+                </div>
+                <div class="pillar system">
+                    <div class="pillar-icon"></div>
+                    <h3>SISTEMA</h3>
+                    <div class="metric" id="systemScore">--</div>
+                    <p class="pillar-detail" id="systemDetail">Leads: -- | Booking: --%</p>
+                </div>
+                <div class="pillar sales">
+                    <div class="pillar-icon"></div>
+                    <h3>VENTAS</h3>
+                    <div class="metric" id="salesScore">--</div>
+                    <p class="pillar-detail" id="salesDetail">Deals: -- | Win Rate: --%</p>
+                </div>
+            </div>
+
+            <!-- Funnel Visualization -->
+            <div class="card">
+                <h3>Visualización del Funnel</h3>
+                <div class="funnel-viz" id="funnelViz"></div>
+            </div>
+
+            <!-- Bottlenecks -->
+            <div class="card">
+                <h3>Cuellos de Botella Detectados</h3>
+                <div id="bottlenecksList"></div>
+            </div>
+
+            <!-- Revenue Impact -->
+            <div class="card">
+                <h3>Impacto en Revenue</h3>
+                <div class="revenue-grid" id="revenueGrid"></div>
+            </div>
+
+            <!-- Action Plan -->
+            <div class="card">
+                <h3>Plan de Acción Priorizado</h3>
+                <div id="actionPlan"></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FunnelTracker Pro | Aura Growth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-animated">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-pattern"></div>
+    </div>
+
+    <!-- SVG Gradients -->
+    <svg width="0" height="0">
+        <defs>
+            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#667eea"/>
+                <stop offset="100%" style="stop-color:#764ba2"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🔥</div>
+                <div class="logo-text">
+                    <h1>FunnelTracker</h1>
+                    <span class="logo-sub">PRO</span>
+                </div>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="dashboard">📊 Dashboard</button>
+                <button class="nav-tab" data-tab="funnel">🔄 Funnel</button>
+                <button class="nav-tab" data-tab="alerts">🚨 Alertas</button>
+                <button class="nav-tab" data-tab="settings">⚙️ Config</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- DASHBOARD TAB -->
+            <section id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h2 class="section-title">Dashboard Ejecutivo</h2>
+                    <div class="period-selector">
+                        <button class="period-btn active">7D</button>
+                        <button class="period-btn">30D</button>
+                        <button class="period-btn">90D</button>
+                    </div>
+                </div>
+
+                <!-- Health Score -->
+                <div class="health-score-card">
+                    <div class="score-circle">
+                        <svg viewBox="0 0 120 120">
+                            <defs>
+                                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#667eea"/>
+                                    <stop offset="100%" stop-color="#764ba2"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="score-track" cx="60" cy="60" r="52"/>
+                            <circle class="score-progress" id="healthProgress" cx="60" cy="60" r="52" 
+                                    stroke="url(#scoreGrad)" stroke-dasharray="326" stroke-dashoffset="91"/>
+                        </svg>
+                        <div class="score-value">
+                            <span class="score-number" id="healthScore">72</span>
+                            <span class="score-label">Health Score</span>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <div class="score-status status-warning">
+                            <span class="status-dot"></span>
+                            Necesita optimización
+                        </div>
+                        <p class="score-desc">3 áreas críticas detectadas que impactan tu revenue</p>
+                        <div class="quick-actions">
+                            <button class="action-btn danger">
+                                <span>🔥</span> Ver alertas críticas
+                            </button>
+                            <button class="action-btn primary">
+                                <span>📊</span> Ver análisis completo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card kpi-marketing">
+                        <div class="kpi-header">
+                            <div class="kpi-icon">📢</div>
+                            <span class="kpi-badge badge-danger">CRÍTICO</span>
+                        </div>
+                        <div class="kpi-body">
+                            <div class="kpi-main">
+                                <span class="kpi-value">54%</span>
+                                <span class="kpi-label">Performance</span>
+                            </div>
+                            <div class="kpi-metrics">
+                                <div class="metric">
+                                    <span class="metric-val">3.2K</span>
+                                    <span class="metric-lbl">Inversión</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-val danger">1.09%</span>
+                                    <span class="metric-lbl">CTR</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-val">0.57</span>
+                                    <span class="metric-lbl">CPC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card kpi-system">
+                        <div class="kpi-header">
+                            <div class="kpi-icon">⚙️</div>
+                            <span class="kpi-badge badge-danger">CRÍTICO</span>
+                        </div>
+                        <div class="kpi-body">
+                            <div class="kpi-main">
+                                <span class="kpi-value">45%</span>
+                                <span class="kpi-label">Performance</span>
+                            </div>
+                            <div class="kpi-metrics">
+                                <div class="metric">
+                                    <span class="metric-val danger">4.52%</span>
+                                    <span class="metric-lbl">Conv. Landing</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-val danger">27.8%</span>
+                                    <span class="metric-lbl">Tasa VSL</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-val">49%</span>
+                                    <span class="metric-lbl">Retención</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card kpi-sales">
+                        <div class="kpi-header">
+                            <div class="kpi-icon">💼</div>
+                            <span class="kpi-badge badge-success">ÓPTIMO</span>
+</div>
+</div>
+
+<div class="kpi-body">
+    <div class="kpi-main">
+        <span class="kpi-value">72%</span>
+        <span class="kpi-label">Performance</span>
+    </div>
+    <div class="kpi-metrics">
+        <div class="metric">
+            <span class="metric-val">81</span>
+            <span class="metric-lbl">Agendas</span>
+        </div>
+        <div class="metric">
+            <span class="metric-val">18</span>
+            <span class="metric-lbl">Ventas</span>
+        </div>
+        <div class="metric">
+            <span class="metric-val success">43.9%</span>
+            <span class="metric-lbl">Cierre</span>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+<!-- Quick Stats -->
+<div class="quick-stats">
+<div class="stat-card">
+    <div class="stat-icon bg-marketing">📢</div>
+    <div class="stat-info">
+        <span class="stat-value">514K</span>
+        <span class="stat-name">Impresiones</span>
+    </div>
+</div>
+<div class="stat-card">
+    <div class="stat-icon bg-system">👥</div>
+    <div class="stat-info">
+        <span class="stat-value">3,410</span>
+        <span class="stat-name">Visitas</span>
+    </div>
+</div>
+<div class="stat-card">
+    <div class="stat-icon bg-sales">💰</div>
+    <div class="stat-info">
+        <span class="stat-value">$29.9K</span>
+        <span class="stat-name">Revenue</span>
+    </div>
+</div>
+<div class="stat-card">
+    <div class="stat-icon bg-success">🎯</div>
+    <div class="stat-info">
+        <span class="stat-value">9.3x</span>
+        <span class="stat-name">ROI</span>
+    </div>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
